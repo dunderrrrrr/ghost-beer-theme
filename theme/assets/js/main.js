@@ -38,7 +38,9 @@
 // htmx for navigation since ghost is ghost
 document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll(".gh-head-menu a[href]").forEach(function (a) {
-    var url = new URL(a.getAttribute("href"));
+    var url = new URL(a.getAttribute("href"), window.location.origin);
+    // Leave external links (e.g. Bryggjakt) as normal links
+    if (url.origin !== window.location.origin) return;
     var pathname = url.pathname;
     a.setAttribute("hx-get", pathname);
     a.setAttribute("hx-target", ".site-content");
