@@ -559,52 +559,6 @@ body.dark-theme .result-card:hover {
 }
 
 /* ============================================================
-   Scroll to top button
-   ============================================================ */
-
-#scroll-top {
-    position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    background: var(--beer-accent);
-    color: #fff;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transform: translateY(8px);
-    transition:
-        opacity 0.3s ease,
-        transform 0.3s ease;
-    z-index: 999;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-}
-
-#scroll-top.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-#scroll-top:hover {
-    background: var(--beer-accent-light);
-}
-
-#scroll-top svg {
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: #fff;
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-/* ============================================================
    Reading progress bar (post pages)
    ============================================================ */
 

@@ -14,26 +14,10 @@
   });
 })();
 
-// Scroll to top button
-(function () {
-  var btn = document.getElementById("scroll-top");
-
-  window.addEventListener(
-    "scroll",
-    function () {
-      btn.classList.toggle("visible", window.scrollY > 400);
-    },
-    { passive: true },
-  );
-
-  btn.addEventListener("click", function () {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-
-  document.addEventListener("htmx:afterSettle", function () {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-})();
+// Scroll to top after htmx navigation
+document.addEventListener("htmx:afterSettle", function () {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
 
 // htmx for navigation since ghost is ghost
 document.addEventListener("DOMContentLoaded", function () {
