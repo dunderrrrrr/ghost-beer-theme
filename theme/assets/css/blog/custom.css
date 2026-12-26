@@ -348,6 +348,16 @@ body.dark-theme #gh-head.is-scrolled {
     box-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
 }
 
+/* backdrop-filter makes #gh-head the containing block for its fixed
+   children, so the hidden mobile menu (a nowrap row wider than the
+   viewport) caused horizontal page scroll. Drop it from layout while closed. */
+@media (max-width: 767px) {
+    body:not(.is-head-open) #gh-head .gh-head-menu,
+    body:not(.is-head-open) #gh-head .gh-head-actions {
+        display: none;
+    }
+}
+
 /* Icon buttons get a soft amber glow on hover */
 .gh-search.gh-icon-btn,
 .theme-toggle.gh-icon-btn {
