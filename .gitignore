@@ -3,3 +3,4 @@
 .npm-global/
 theme/node_modules/
 theme/dist/
+.claude/
